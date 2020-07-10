@@ -1,10 +1,19 @@
 
-@[TOC](图形学论文)
+   :octopus: :octopus: :octopus: 本项目会每周复现或者解析一篇经典有趣的图形学论文(#^.^#)，大家有觉得好的论文也可以发邮件给我复现。
+
 # 实时渲染
 ## 全局光照
- [Reflective Shadow Maps(已复现)](https://blog.csdn.net/qq_33536981/article/details/106720967)
+[Reflective Shadow Maps(已复现)](https://github.com/AngelMonica126/GraphicAlgorithm/wiki/Reflective-Shadow-Maps)
 
+[Stochastic Light Culling(已复现)](https://github.com/AngelMonica126/GraphicAlgorithm/wiki/Stochastic-Light-Culling)
 
- [Stochastic Light Culling(已复现)](https://blog.csdn.net/qq_33536981/article/details/106973577)
 ## 光照加速
-[Non-interleaved Deferred Shading of Interleaved Sample Patterns(已复现)](https://blog.csdn.net/qq_33536981/article/details/106863770)
+[Non-interleaved Deferred Shading of Interleaved Sample Patterns(已复现)](https://github.com/AngelMonica126/GraphicAlgorithm/wiki/Non-interleaved-Deferred-Shading-of-Interleaved-Sample-Patterns)
+
+[Metalights : Improved Interleaved Shading(已复现)](https://github.com/AngelMonica126/GraphicAlgorithm/wiki/Metalights-:-Improved-Interleaved-Shading)
+
+## 透明度
+
+[Interactive Order-Independent Transparency(已复现)](https://github.com/AngelMonica126/GraphicAlgorithm/wiki/Interactive-Order-Independent-Transparency)
+
+  

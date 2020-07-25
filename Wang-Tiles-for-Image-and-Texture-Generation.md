@@ -11,6 +11,7 @@
 wang tiles的思想非常的有意思，他是把两块小贴图边缘可以连接在一起的就涂成同一种颜色。
 
 ![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/006_Wang%20Tiles%20for%20Image%20and%20Texture%20Generation/picture/3.png#pic_center)
+
 首先要讲所有的小纹理读入内存，在OpenGL中我们可以存成TextureArray的方式，如此一来我们就把纹理简化为了数组。
 
 因为随机生成大贴图最大的问题就是边缘能不能无缝连接的问题。如此一来的我们就只需要判断边缘颜色是否一样即可（这个颜色我们可以用一个数字替代）。
@@ -29,17 +30,17 @@ wang tiles的思想非常的有意思，他是把两块小贴图边缘可以连�
 
 然后我们可以将这个二维数组传入GPU，再根据UV坐标按照下面公式计算出当前UV坐标所处的第几块。
 
-![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/006_Wang%20Tiles%20for%20Image%20and%20Texture%20Generation/picture/3.png#pic_center)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/006_Wang%20Tiles%20for%20Image%20and%20Texture%20Generation/picture/4.png#pic_center)
 
 如此一来我们就可以从上面计算的二维数组中读取当前贴图ID T。然后再根据下面公式计算出现在应该进行对T纹理的纹理采样坐标。
 
-![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/006_Wang%20Tiles%20for%20Image%20and%20Texture%20Generation/picture/4.png#pic_center)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/006_Wang%20Tiles%20for%20Image%20and%20Texture%20Generation/picture/5.png#pic_center)
 
 ## 结果
 
 本文只讲了如果用Wang Tiles来生成纹理贴图，而没有讲如何生成Wang Tiles。我们将在第二部分讲解如何生成Wang Tiles.
 
-![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/006_Wang%20Tiles%20for%20Image%20and%20Texture%20Generation/picture/5.png)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/006_Wang%20Tiles%20for%20Image%20and%20Texture%20Generation/picture/6.png)
 
 代码链接：[Wang Tiles for Image and Texture Generation1](https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/006_Wang%20Tiles%20for%20Image%20and%20Texture%20Generation)
 

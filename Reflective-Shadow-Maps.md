@@ -11,13 +11,13 @@ RSM的核心思想是把直接光源照亮的区域又作为发光物来进行�
 * 第三步就是要用第二步计算的发光区域用于计算间接光照，不过无法直接用这个区域计算间接光照，因此RSM的核心就是把这个发光区域的每一个像素都看成一个光源叫做虚拟点光源（Virtual point light：VPL），然后用这所有的虚拟点光源来计算间接光照。
 * 第四步再将间接光照和直接光照融合起来（直接相加即可）。
 ## 具体细节
-![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/001_Reflective%20shadow%20map/picture/3.jpg#pic_center)
+![image](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/001_Reflective%20shadow%20map/picture/1.jpg)
 着色点x收到的虚拟点光源Xp的辐射强度如下所示：
 ![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/001_Reflective%20shadow%20map/picture/4.jpg#pic_center)
 着色点收到的所有的虚拟点光源的辐射强度公式如下所示：
 ![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/001_Reflective%20shadow%20map/picture/5.jpg#pic_center)
 ## 改进
-这个算法非常直接简单，不过简单的代价就是效率低，大家可以想象如果发光区域很大的话比如长宽为1024*1024，那么虚拟点光源的数量就为1024*1024个，如果要老老实实的计算所有虚拟点光源的话效率太过低下。因此文章提出了一个改进的办法，我们不把所有的VPL都用于间接光照的计算，而是有一个侧重的选取。那如何侧重呢，作者假设屏幕空间里面里这个着色点越近的那么对光源贡献就更大。因此我们多选取一点离着色点近的VPL，并且为了弥补越往外采样数越少可能会带来的问题，作者引入了权重，越近了权重越小，越远的权重越大。如下图所示。
+这个算法非常直接简单，不过简单的代价就是效率低，大家可以想象如果发光区域很大的话比如长宽为1024chen乘1024，那么虚拟点光源的数量就为1024乘1024个，如果要老老实实的计算所有虚拟点光源的话效率太过低下。因此文章提出了一个改进的办法，我们不把所有的VPL都用于间接光照的计算，而是有一个侧重的选取。那如何侧重呢，作者假设屏幕空间里面里这个着色点越近的那么对光源贡献就更大。因此我们多选取一点离着色点近的VPL，并且为了弥补越往外采样数越少可能会带来的问题，作者引入了权重，越近了权重越小，越远的权重越大。如下图所示。
 ![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/001_Reflective%20shadow%20map/picture/6.jpg#pic_center)
 可以看到随着采样距离变大，采样密度在逐渐减小。并且为了弥补越往外采样数越少可能会带来的问题，作者让样本的权重随着采样变大而逐渐增大。采样公式如下：
 ![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/001_Reflective%20shadow%20map/picture/7.jpg#pic_center)

@@ -1,12 +1,12 @@
 ## 透明问题
 
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200710133724273.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzMzNTM2OTgx,size_16,color_FFFFFF,t_70#pic_center)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/005_Interactive%20Order%20Independent%20Transparency/picture/1.png#pic_center)
 
    透明问题是图形学中非常重要且麻烦的问题，我们采用[延迟着色](https://learnopengl-cn.github.io/05%20Advanced%20Lighting/08%20Deferred%20Shading/)的方式就很难实现透明融合的问题。因此有非常多实现透明融合的算法，但主流的大致分为两类：
 
    * 一类为[顺序有关的混合算法](https://learnopengl-cn.github.io/04%20Advanced%20OpenGL/03%20Blending/)：即我们先将物体按照从远到近的顺序进行排序，然后这样就可以按照下面的公式来进行融合。
 
-   ![在这里插入图片描述](https://img-blog.csdnimg.cn/20200710134757854.png)
+   ![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/005_Interactive%20Order%20Independent%20Transparency/picture/2.png)
 
    * 另一类为顺序无关的混合算法：排序是一件非常耗时的操作，就算最快的快排也的O(nlogn)的时间复杂度，在我们实时渲染的领域，一帧只有16.6ms的时间，对于大量物体排序算法的时间显然是不可以接受的。因此现在不用排序算法的混合算法是主流。
  
@@ -15,7 +15,7 @@
 
 本文的思路非常简单，只不过实现的时候有点小问题。本文思路就是：采用对一个物体渲染多遍到[帧缓存](https://learnopengl-cn.github.io/04%20Advanced%20OpenGL/05%20Framebuffers/)的方式，除了第一遍以外每一遍渲染都需要剔除深度大于或者等于（这个等于很重要）上一遍中的点，而对于第一遍只需要正常的渲染即可，不需要做任何额外的操作。如此一来每一遍都渲染的比下一遍深度更大。
 
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200710141400121.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzMzNTM2OTgx,size_16,color_FFFFFF,t_70)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/005_Interactive%20Order%20Independent%20Transparency/picture/3.png)
 
 从上面的图可以看出每一遍渲染的深度都不一样。有人可能会问为什么可以这样，其实有个关键问题是我们渲染物体不是实心的物体，对于一个正方体，如果我们剔除掉了正面，那我们就可以直接看到后面。
 
@@ -44,12 +44,12 @@
 
 这样一遍渲染就完成了，渲染的次数可以由大家自己设置。
 
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200710143455519.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzMzNTM2OTgx,size_16,color_FFFFFF,t_70)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/005_Interactive%20Order%20Independent%20Transparency/picture/4.png)
 
 可以看到渲染次数增多半透明效果越好。
 
 ## 结果
 
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200710143643553.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzMzNTM2OTgx,size_16,color_FFFFFF,t_70)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/005_Interactive%20Order%20Independent%20Transparency/picture/5.png)
 
-代码链接 [https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/TestCase_005_A](https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/TestCase_005_A)
+代码链接 [Interactive Order Independent Transparency](https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/005_Interactive%20Order%20Independent%20Transparency)

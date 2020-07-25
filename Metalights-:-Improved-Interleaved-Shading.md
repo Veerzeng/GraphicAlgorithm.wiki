@@ -1,4 +1,4 @@
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200703191529111.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzMzNTM2OTgx,size_16,color_FFFFFF,t_70)![在这里插入图片描述](https://img-blog.csdnimg.cn/20200703191529106.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzMzNTM2OTgx,size_16,color_FFFFFF,t_70)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/004_Metalights%20Improved%20Interleaved%20Shading/picture/1.png)![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/004_Metalights%20Improved%20Interleaved%20Shading/picture/2.png)
 
 
 ## 交错采样
@@ -15,7 +15,7 @@
 
 ### 计算低精度场景
 
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200703193014799.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzMzNTM2OTgx,size_16,color_FFFFFF,t_70)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/004_Metalights%20Improved%20Interleaved%20Shading/picture/3.png)
 
 计算低精度的场景的时机要在光照计算之前即可。我们假设我们低精度的场景宽高为LowWidth，LowHeight。那么我们应该每间隔 Width/LowWidth,Height/LowHeight这么大的间接进行一下场景的采样即可得到一个低精度的场景。
 
@@ -23,14 +23,14 @@
 
 在计算完低精度场景之后并且在计算光照之前。我们遍历每一光源，然后对这个低精度的所有像素计算光照强度，然后把每个像素的光照强度之后作为光源重要度即可。然后按照光照重要度进行排序，在分类即可。可以用计算着色器进行排序分堆也可以在CPU上进行排序分堆。我推荐是用计算着色器进行排序，如此一来就不用进行GPU与CPU的数据传输，可以大大的降低时延。
 
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200703194209269.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzMzNTM2OTgx,size_16,color_FFFFFF,t_70)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/004_Metalights%20Improved%20Interleaved%20Shading/picture/4.png)
 
 ### 结果
 
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200703194605500.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzMzNTM2OTgx,size_16,color_FFFFFF,t_70)
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200703194638333.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzMzNTM2OTgx,size_16,color_FFFFFF,t_70)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/004_Metalights%20Improved%20Interleaved%20Shading/picture/5.png)
+![在这里插入图片描述](https://github.com/AngelMonica126/GraphicAlgorithm/blob/master/004_Metalights%20Improved%20Interleaved%20Shading/picture/6.png)
 
 第一张是用本文优化后的，第二张是未经优化的。从中间红框区域大家可以看到第一张的网格确实要比第二张更少点，但是这个优化还是不太明显。
 不过这篇文章确实给了我很多启发，从一开始学习写代码，大家都说排序耗时，长此以往我就非常排斥使用排序来解决问题，很多时候根本都想不到还可以用排序来解决问题，这确实是一个不太好的现象。排序是很有效的一个手段，不能因为耗时就完全不去利用他。
 
-代码链接 ： [https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/TestCase_004_A](https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/TestCase_004_A)
+代码链接 ： [Metalights : Improved Interleaved Shading](https://github.com/AngelMonica126/GraphicAlgorithm/tree/master/004_Metalights%20Improved%20Interleaved%20Shading)

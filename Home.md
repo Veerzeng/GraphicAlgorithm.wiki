@@ -14,6 +14,8 @@
 
 [Metalights : Improved Interleaved Shading(已复现)](https://github.com/AngelMonica126/GraphicAlgorithm/wiki/Metalights-:-Improved-Interleaved-Shading)
 
+[Tile Shading(已复现)](https://github.com/AngelMonica126/GraphicAlgorithm/wiki/Tile-Shading)
+
 ## 透明度
 
 [Interactive Order-Independent Transparency(已复现)](https://github.com/AngelMonica126/GraphicAlgorithm/wiki/Interactive-Order-Independent-Transparency)
